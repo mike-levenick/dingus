@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: Dingus
+## Notes: Leveling companion: XP pace, time to level, session recaps and an over-the-top ding celebration.
+## Author: mlev
+## Version: @project-version@
+## IconTexture: Interface\Icons\INV_Misc_Bell_01
+## SavedVariables: DingusDB
+## SavedVariablesPerCharacter: DingusCharDB
+
+Dingus.lua
