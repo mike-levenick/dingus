@@ -51,6 +51,8 @@ SlashCmdList.DINGUS = function(msg)
     elseif cmd == "celebrate" then
         if ns.db.celebrate == nil then ns.db.celebrate = true end
         OnOff(arg, "celebrate", "level-up celebration")
+    elseif cmd == "fun" then
+        OnOff(arg, "fun", "fun mode (an over-the-top celebration)")
     elseif cmd == "screenshot" then
         OnOff(arg, "screenshot", "screenshot at each level-up")
     else
@@ -59,6 +61,7 @@ SlashCmdList.DINGUS = function(msg)
         print("  /dingus reset - start a new session")
         print("  /dingus ding - preview the level-up celebration")
         print("  /dingus celebrate on|off - the level-up celebration (on by default)")
+        print("  /dingus fun on|off - make the celebration completely over the top (off by default)")
         print("  /dingus screenshot on|off - take a screenshot at each level-up (off by default)")
     end
 end

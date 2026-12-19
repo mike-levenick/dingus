@@ -15,8 +15,13 @@ local function TocFiles()
 end
 
 -- Any method a test doesn't care about (SetPoint, SetFont, ...) is a no-op.
+-- WoW methods are capitalized; other fields stay nil, like on a real frame.
 local Widget = {}
-Widget.__index = function(_, key) return Widget[key] or function() end end
+local function NoOp() end
+Widget.__index = function(_, key)
+    if Widget[key] then return Widget[key] end
+    if type(key) == "string" and key:match("^%u") then return NoOp end
+end
 function Widget:Show() self.shown = true end
 function Widget:Hide() self.shown = false end
 function Widget:IsShown() return self.shown end

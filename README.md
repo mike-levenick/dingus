@@ -25,6 +25,8 @@ Planned (see [docs/notes/plan.md](docs/notes/plan.md)):
 - Level up: a gold "DING!" and "LEVEL N" with confetti and a fanfare for a
   few seconds. `/dingus ding` previews it; `/dingus celebrate off` turns it
   off; `/dingus screenshot on` also takes a screenshot at each level-up.
+- `/dingus fun on`: fun mode. The celebration goes completely over the top
+  (rainbow wobbling text, pop-up words, a screen flash, a fuller fanfare).
 
 ## Install (dev)
 

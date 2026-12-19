@@ -12,7 +12,10 @@
   from the bottom corners (gold, white, class color), one fanfare sound, fades
   after 4 seconds; optional screenshot. Festive, not obnoxious: the user asked
   for less than SwingHider's fun mode (no flash, pop-up words or rainbow).
-  `/dingus ding` previews it. Built and unit-tested; waiting on an in-game
+  Then asked for a Dingus fun mode too: `/dingus fun on` switches to an
+  over-the-top style (rainbow wobbling DING!, pop-up words, a joke, two screen
+  flashes, a four-sound fanfare, rainbow confetti). `/dingus ding` previews
+  whichever style is on. Built and unit-tested; waiting on an in-game
   check.
 - ⏸ **Stream stats.** Optional on-screen death / level / gold counter.
 
