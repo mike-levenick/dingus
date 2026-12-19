@@ -14,8 +14,27 @@ local function TocFiles()
     return files
 end
 
+-- Any method a test doesn't care about (SetPoint, SetFont, ...) is a no-op.
+-- WoW methods are capitalized; other fields stay nil, like on a real frame.
+local Widget = {}
+local function NoOp() end
+Widget.__index = function(_, key)
+    if Widget[key] then return Widget[key] end
+    if type(key) == "string" and key:match("^%u") then return NoOp end
+end
+function Widget:Show() self.shown = true end
+function Widget:Hide() self.shown = false end
+function Widget:IsShown() return self.shown end
+function Widget:SetText(text) self.text = text end
+function Widget:GetText() return self.text end
+function Widget:SetAlpha(a) self.alpha = a end
+function Widget:GetWidth() return 1920 end
+function Widget:GetHeight() return 1080 end
+function Widget:CreateTexture() return setmetatable({ shown = true }, Widget) end
+function Widget:CreateFontString() return setmetatable({ shown = true }, Widget) end
+
 local function NewFrame()
-    local f = { events = {}, scripts = {}, hooks = {} }
+    local f = setmetatable({ events = {}, scripts = {}, hooks = {}, shown = true }, Widget)
     function f:RegisterEvent(e) self.events[e] = true end
     function f:SetScript(name, fn) self.scripts[name] = fn end
     function f:HookScript(name, fn)
@@ -41,8 +60,8 @@ end
 local function Color() return { GetRGB = function() return 1, 1, 1 end } end
 
 -- Start a fresh game session: new globals, addon files loaded, ADDON_LOADED
--- and PLAYER_LOGIN fired. opts: xp, max, level, rested, clock, noXPBar, and
--- saved (DingusCharDB from a previous boot).
+-- and PLAYER_LOGIN fired. opts: xp, max, level, rested, clock, noXPBar,
+-- saved (DingusCharDB from a previous boot) and savedDB (DingusDB).
 function W.Boot(opts)
     opts = opts or {}
     W.frames = {}
@@ -79,7 +98,15 @@ function W.Boot(opts)
     W.xpBar.ExhaustionTick = NewFrame()
     StatusTrackingBarManager = { barContainers = { { bars = {} }, { bars = { [4] = W.xpBar } } } }
     if opts.noXPBar then StatusTrackingBarManager.barContainers[2].bars = {} end
-    DingusDB, DingusCharDB = nil, opts.saved
+    DingusDB, DingusCharDB = opts.savedDB, opts.saved
+
+    W.sounds, W.screenshots, W.timers = {}, 0, {}
+    PlaySound = function(id) table.insert(W.sounds, id) end
+    Screenshot = function() W.screenshots = W.screenshots + 1 end
+    C_Timer = { After = function(delay, fn) table.insert(W.timers, { at = W.clock + delay, fn = fn }) end }
+    UnitClass = function() return "Druid", "DRUID" end
+    RAID_CLASS_COLORS = { DRUID = { r = 1, g = 0.49, b = 0.04 } }
+    unpack = unpack or table.unpack
 
     W.ns = {}
     for _, file in ipairs(TocFiles()) do
@@ -97,7 +124,23 @@ function W.Fire(event, ...)
     end
 end
 
-function W.Advance(seconds) W.clock = W.clock + seconds end
+-- Move the clock, running due C_Timer callbacks and, every `step` seconds,
+-- the OnUpdate of each shown frame.
+function W.Advance(seconds, step)
+    step = step or seconds
+    local target = W.clock + seconds
+    while W.clock < target - 1e-9 do
+        local dt = math.min(step, target - W.clock)
+        W.clock = W.clock + dt
+        for i = #W.timers, 1, -1 do
+            local t = W.timers[i]
+            if t.at <= W.clock then table.remove(W.timers, i); t.fn() end
+        end
+        for _, f in ipairs(W.frames) do
+            if f.shown and f.scripts.OnUpdate then f.scripts.OnUpdate(f, dt) end
+        end
+    end
+end
 
 -- Gain XP the way the game reports it: XP (and maybe rested) change, then
 -- PLAYER_XP_UPDATE. Rolls over into the next level with a bigger bar.

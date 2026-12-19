@@ -10,8 +10,8 @@ Planned (see [docs/notes/plan.md](docs/notes/plan.md)):
   tooltip, so there's nothing extra on screen.
 - **Session recap**: time on the level, kills, quests, deaths, gold, at every
   ding and on demand.
-- **Ding celebration**: an over-the-top level-up moment, with an optional
-  screenshot.
+- ✅ **Ding celebration**: a short, festive level-up moment (gold "DING!",
+  confetti, a fanfare), with an optional screenshot.
 - **Stream stats**: an on-screen death, level and gold counter.
 
 ## Use
@@ -22,6 +22,11 @@ Planned (see [docs/notes/plan.md](docs/notes/plan.md)):
 - `/dingus` prints the same numbers to chat.
 - `/dingus reset` starts a new session. Sessions otherwise survive `/reload`
   and logouts shorter than 15 minutes.
+- Level up: a gold "DING!" and "LEVEL N" with confetti and a fanfare for a
+  few seconds. `/dingus ding` previews it; `/dingus celebrate off` turns it
+  off; `/dingus screenshot on` also takes a screenshot at each level-up.
+- `/dingus fun on`: fun mode. The celebration goes completely over the top
+  (rainbow wobbling text, pop-up words, a screen flash, a fuller fanfare).
 
 ## Install (dev)
 
