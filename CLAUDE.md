@@ -32,6 +32,7 @@ The addon code is in `Dingus/`; the game loads it through a symlink in
 
 ## Testing
 
-No game in CI. `luac -p` checks syntax. For logic, run the Lua files under a
-small stub of the WoW API (see SwingHider's history for the pattern), and say
+No game in CI. `luac -p` checks syntax, and `lua5.1 tests/run.lua` runs the
+addon files (loaded in `Dingus.toc` order) under a small stub of the WoW API in
+`tests/wowstub.lua`. Extend the stub when new code needs more of the API. Say
 when something hasn't been tested in game.

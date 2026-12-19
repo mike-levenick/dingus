@@ -12,3 +12,4 @@ manual-changelog:
 ignore:
   - README.md
   - docs
+  - tests

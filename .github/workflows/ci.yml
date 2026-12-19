@@ -24,6 +24,9 @@ jobs:
             echo "luac5.1 -p $f"
             luac5.1 -p "$f"
             count=$((count + 1))
-          done < <(find Dingus -name '*.lua' -print0)
+          done < <(find Dingus tests -name '*.lua' -print0)
           echo "Checked $count Lua file(s)."
           test "$count" -gt 0
+
+      - name: Run tests against the stubbed WoW API
+        run: lua5.1 tests/run.lua

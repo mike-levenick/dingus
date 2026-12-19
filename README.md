@@ -5,9 +5,9 @@ class. Work in progress.
 
 Planned (see [docs/notes/plan.md](docs/notes/plan.md)):
 
-- **Ding tracker**: XP per hour, time to level, "about N more kills" at your
-  recent kill XP, rested XP, quest vs. kill XP. A small movable panel, no XP
-  bar replacement required.
+- ✅ **Ding tracker**: XP per hour, time to level, "about N more kills" at your
+  recent kill XP, rested XP, quest vs. kill XP. Added to the stock XP bar's
+  tooltip, so there's nothing extra on screen.
 - **Session recap**: time on the level, kills, quests, deaths, gold, at every
   ding and on demand.
 - **Ding celebration**: an over-the-top level-up moment, with an optional
@@ -16,7 +16,12 @@ Planned (see [docs/notes/plan.md](docs/notes/plan.md)):
 
 ## Use
 
-- `/dingus` shows your level, XP and rested XP.
+- Hover the XP bar: below the usual XP and rested lines, Dingus adds XP per
+  hour, time to level, kills to level, rested XP left and this session's kills
+  and quests.
+- `/dingus` prints the same numbers to chat.
+- `/dingus reset` starts a new session. Sessions otherwise survive `/reload`
+  and logouts shorter than 15 minutes.
 
 ## Install (dev)
 

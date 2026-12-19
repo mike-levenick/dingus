@@ -9,8 +9,8 @@ local addonName, ns = ...
 local events = CreateFrame("Frame")
 ns.events = events
 
--- Each event goes to ns:EVENT_NAME(...), so feature files can add handlers with
--- ns:RegisterEvent("EVENT", function(self, ...) end).
+-- Each event goes to every handler added with
+-- ns:RegisterEvent("EVENT", function(self, ...) end), in the order added.
 local handlers = {}
 events:SetScript("OnEvent", function(_, event, ...)
     for _, handler in ipairs(handlers[event]) do handler(ns, ...) end
@@ -31,19 +31,17 @@ ns:RegisterEvent("ADDON_LOADED", function(self, name)
     self.db, self.char = DingusDB, DingusCharDB
 end)
 
-local function Status()
-    local xp, maxXP = UnitXP("player"), UnitXPMax("player")
-    local rested = GetXPExhaustion() or 0
-    print(("Dingus: level %d, %d / %d XP (%.1f%%), %d rested."):format(
-        UnitLevel("player"), xp, maxXP, maxXP > 0 and xp / maxXP * 100 or 0, rested))
-end
-
 SLASH_DINGUS1 = "/dingus"
 SlashCmdList.DINGUS = function(msg)
     local cmd = strlower(strtrim(msg or ""))
     if cmd == "" then
-        Status()
+        ns:PrintStats()
+    elseif cmd == "reset" then
+        ns.Tracker:NewSession()
+        print("Dingus: started a new session.")
     else
-        print("Dingus: /dingus shows your level and XP. More soon.")
+        print("Dingus commands:")
+        print("  /dingus - XP pace, time to level and kills to level (also on the XP bar's tooltip)")
+        print("  /dingus reset - start a new session")
     end
 end
