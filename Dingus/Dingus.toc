@@ -8,3 +8,5 @@
 ## SavedVariablesPerCharacter: DingusCharDB
 
 Dingus.lua
+Tracker.lua
+Tooltip.lua

@@ -2,9 +2,11 @@
 
 ## Features (v1)
 
-- ⏸ **Ding tracker panel.** XP/hour (session and recent), time to level,
-  "~N more kills" from recent kill XP, rested XP left, quest XP vs kill XP.
-  Small movable text panel; mouse only while moving, locks in combat.
+- ⏳ **Ding tracker.** XP/hour (last 15 minutes, plus session average), time
+  to level, "~N more kills" from the last 10 kills, rested XP left, quest XP vs
+  kill XP. Shown in the stock XP bar's tooltip instead of a panel (the user's
+  call, 2026-12-18), and with `/dingus`. Built and unit-tested; waiting on an
+  in-game check.
 - ⏸ **Session recap.** Per level and per session: time, kills, quests, deaths,
   gold earned. Shown at each ding and with `/dingus recap`.
 - ⏸ **Ding celebration.** Fanfare, confetti, giant "LEVEL N" (in the spirit of
@@ -26,7 +28,18 @@ Not available: `COMBAT_LOG_EVENT_UNFILTERED` is restricted for addons on this
 client, so kills are counted from XP gains that aren't quest turn-ins, not
 from the combat log.
 
-Kill XP idea: on `PLAYER_XP_UPDATE`, the XP delta minus any `QUEST_TURNED_IN`
-xpReward in the same moment is kill (or exploration) XP.
-`CHAT_MSG_COMBAT_XP_GAIN` text can confirm it was a kill, but chat text is
-localized, so prefer the numbers.
+How the ding tracker tells kills from quests (Dingus/Tracker.lua): every XP
+gain is a kill unless a `QUEST_TURNED_IN` with a matching xpReward arrives
+within a second of it, in either order. `CHAT_MSG_COMBAT_XP_GAIN` isn't used:
+its text is localized and isn't marked NeverSecret, so it may be secret.
+
+Rested XP: assumed to be spent one for one as kill bonus XP (as on the
+original client), so a kill's base XP is its gain minus the drop in
+`GetXPExhaustion()`. Kills to level then assumes kills are doubled until the
+rested pool runs out. Not yet checked in game.
+
+The stock XP bar (Blizzard_StatusTrackingBar): `StatusTrackingBarManager`
+has two containers in `.barContainers`; each has the XP bar at
+`.bars[StatusTrackingBarInfo.BarsEnum.Experience]`. Its OnEnter shows the
+stock tooltip on `GameTooltip` (XP and rest state), and its rested pip
+(`.ExhaustionTick`) has its own OnEnter. Dingus hooks both and adds lines.
