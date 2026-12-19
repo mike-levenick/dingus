@@ -10,3 +10,4 @@
 Dingus.lua
 Tracker.lua
 Tooltip.lua
+Celebration.lua

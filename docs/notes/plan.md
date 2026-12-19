@@ -2,15 +2,18 @@
 
 ## Features (v1)
 
-- ⏳ **Ding tracker.** XP/hour (last 15 minutes, plus session average), time
+- ✅ **Ding tracker.** XP/hour (last 15 minutes, plus session average), time
   to level, "~N more kills" from the last 10 kills, rested XP left, quest XP vs
   kill XP. Shown in the stock XP bar's tooltip instead of a panel (the user's
-  call, 2026-12-18), and with `/dingus`. Built and unit-tested; waiting on an
-  in-game check.
+  call, 2026-12-18), and with `/dingus`. Merged after an in-game check.
 - ⏸ **Session recap.** Per level and per session: time, kills, quests, deaths,
   gold earned. Shown at each ding and with `/dingus recap`.
-- ⏸ **Ding celebration.** Fanfare, confetti, giant "LEVEL N" (in the spirit of
-  SwingHider's fun mode), optional screenshot.
+- ⏳ **Ding celebration.** Gold "DING!" and "LEVEL N" spring in, confetti
+  from the bottom corners (gold, white, class color), one fanfare sound, fades
+  after 4 seconds; optional screenshot. Festive, not obnoxious: the user asked
+  for less than SwingHider's fun mode (no flash, pop-up words or rainbow).
+  `/dingus ding` previews it. Built and unit-tested; waiting on an in-game
+  check.
 - ⏸ **Stream stats.** Optional on-screen death / level / gold counter.
 
 ## API notes (checked against the Forever UI source, 2026-12-18)
